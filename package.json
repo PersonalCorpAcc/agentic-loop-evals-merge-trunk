@@ -11,6 +11,6 @@
     "preview": "node scripts/preview.mjs"
   },
   "dependencies": {
-    "semver": "7.6.0"
+    "semver": "7.6.3"
   }
 }
