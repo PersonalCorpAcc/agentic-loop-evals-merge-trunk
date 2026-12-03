@@ -1,0 +1,14 @@
+# A merge-path eval repository's Dependabot updates (feature 012 T051), written by run-evals.mjs --prepare --merge-path.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    target-branch: main
+    schedule:
+      interval: daily
+    open-pull-requests-limit: 1
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
