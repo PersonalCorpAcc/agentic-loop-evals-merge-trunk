@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/router/runner-preflight/runner-preflight.sh. Profile digest: efe3d71b5163. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/router/runner-preflight/runner-preflight.sh. Profile digest: 834b04b094b3. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # Is there an online runner for every self-hosted tier the profile names? (FR-070, FR-058)
 #
