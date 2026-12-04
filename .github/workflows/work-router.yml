@@ -1380,7 +1380,8 @@ jobs:
           DEPENDENCY_SCOPE="patch" AUTO_MERGE_TARGETS="main" MERGE_METHOD="squash" HOLD_LABEL="hold" bash ./.github/actions/belt/merge-dependency-updates/merge-dependency-updates.sh || echo "::warning::The dependency-update sweep did not finish; the sweeps below still run."
 
           # A CI break that ended without its issue's pull request -- a re-run passed, another change
-          # fixed it -- closes its issue, so no agent goes on fixing what is already fixed.
+          # fixed it -- closes its issue and the App's fix opened for it, so no agent goes on fixing,
+          # and nobody reviews, what is already fixed.
           BOT_LOGIN="personalcorpacc-agentic-loop[bot]" bash ./.github/actions/belt/sweeps/close-recovered-ci-breaks.sh ||
             echo "::warning::The recovered CI-break sweep did not finish; the sweeps below still run."
 
