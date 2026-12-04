@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/refine/hand-split-children/hand-split-children.sh. Profile digest: 72a3d0a0eac9. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/refine/hand-split-children/hand-split-children.sh. Profile digest: efe3d71b5163. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # Hand the children of a split to implement, as the App.
 #
@@ -24,7 +24,7 @@ fi
 for child in $children; do
   [ "$child" = "$PARENT" ] && continue
   if gh issue view "$child" --repo "$REPO" --json labels --jq '.labels[].name' \
-    | grep -qx "$REFINED_LABEL"; then
+    | grep -cx "$REFINED_LABEL" >/dev/null; then
     echo "#$child was already handed over; leaving it alone"
     continue
   fi

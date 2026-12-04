@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/belt/retry-pending/release-stale-pending.sh. Profile digest: 72a3d0a0eac9. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/belt/retry-pending/release-stale-pending.sh. Profile digest: efe3d71b5163. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # Hand to a person an issue that still says its pull request is pending when that pull request
 # closed long ago (FR-141). The belt runs this on every pass.
@@ -29,7 +29,7 @@ while IFS= read -r issue; do
 
   # A failed lookup leaves the label: it is only released on an answer.
   if ! pr="$(GITHUB_OUTPUT=/dev/stdout GH_TOKEN="${GH_TOKEN:-}" REPO="$REPO" ISSUE_NUMBER="$issue" BOT_LOGIN="${BOT_LOGIN:-}" \
-    bash "$linkage" 2>/dev/null | sed -n 's/^pr=//p' | head -1)"; then
+    bash "$linkage" 2>/dev/null | sed -n 's/^pr=//p' | awk 'NR <= 1')"; then
     echo "::warning::Could not read #$issue's linkage; leaving ${PR_PENDING_LABEL} until the next sweep."
     continue
   fi

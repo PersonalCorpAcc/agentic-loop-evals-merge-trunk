@@ -1,5 +1,5 @@
 ---
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/workflows/shared/opencode-ci.md. Profile digest: 72a3d0a0eac9. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/workflows/shared/opencode-ci.md. Profile digest: efe3d71b5163. Update with `software-factory update --force`; consumer edits may be overwritten.
 env:
   RTK_VERSION: "0.44.1"
   RTK_SHA256: "986f29704469b3d1051e2474105c6c75ab8b73651068dcd61612c1fb3938ad95"
@@ -15,7 +15,7 @@ pre-agent-steps:
     run: |
       set -euo pipefail
 
-      if command -v rtk > /dev/null 2>&1 && rtk --version 2>/dev/null | grep -q "${RTK_VERSION}"; then
+      if command -v rtk > /dev/null 2>&1 && rtk --version 2>/dev/null | grep -c "${RTK_VERSION}" >/dev/null; then
         echo "RTK ${RTK_VERSION} already installed"
         exit 0
       fi

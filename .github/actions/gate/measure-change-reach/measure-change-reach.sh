@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/gate/measure-change-reach/measure-change-reach.sh. Profile digest: 72a3d0a0eac9. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/gate/measure-change-reach/measure-change-reach.sh. Profile digest: efe3d71b5163. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # How far a pull request reaches, measured before any model reads it (feature 009 FR-001 to
 # FR-004). The merge gate's most consequential input is computed here from facts a shell can
@@ -110,7 +110,7 @@ else
   if [ -n "${MIGRATION_FILES:-}" ]; then
     while IFS= read -r candidate; do
       [ -n "$candidate" ] || continue
-      if [ -n "${MIGRATION_EXCLUDE:-}" ] && printf '%s\n' "$candidate" | grep -qE -- "$MIGRATION_EXCLUDE"; then continue; fi
+      if [ -n "${MIGRATION_EXCLUDE:-}" ] && printf '%s\n' "$candidate" | grep -cE -- "$MIGRATION_EXCLUDE" >/dev/null; then continue; fi
       if jq -r --arg f "$candidate" '.[] | select(.filename == $f) | .patch' <<<"$counted_json" |
         bash "$here/migration-is-additive.sh" >/dev/null; then
         additive="${additive}${additive:+$'\n'}${candidate}"

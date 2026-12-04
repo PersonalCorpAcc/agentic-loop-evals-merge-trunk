@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/refine/label-estimates/label-estimates.sh. Profile digest: 72a3d0a0eac9. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/refine/label-estimates/label-estimates.sh. Profile digest: efe3d71b5163. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # Turn the estimate refine wrote into each body into an `sp-N` label: the parent always, and
 # under a split every child too. Estimates become labels here rather than in the agent, because
@@ -27,10 +27,10 @@ label_one() {
   local issue="$1"
   local body points
   body=$(gh issue view "$issue" --repo "$REPO" --json body --jq '.body // ""')
-  points=$(printf '%s' "$body" | grep -oE '<!-- estimate: [0-9]+ -->' | head -1 | grep -oE '[0-9]+' || true)
+  points=$(printf '%s' "$body" | grep -oE '<!-- estimate: [0-9]+ -->' | awk 'NR <= 1' | grep -oE '[0-9]+' || true)
   # The agent writes the readable line every time and the HTML marker only sometimes, so read
   # the line too rather than leaving the issue with no estimate label at all.
-  [ -n "$points" ] || points=$(printf '%s' "$body" | grep -oiE '\*\*estimate:\*\*[[:space:]]*[0-9]+' | head -1 | grep -oE '[0-9]+' || true)
+  [ -n "$points" ] || points=$(printf '%s' "$body" | grep -oiE '\*\*estimate:\*\*[[:space:]]*[0-9]+' | awk 'NR <= 1' | grep -oE '[0-9]+' || true)
   if [ -z "$points" ]; then
     echo "::warning::#$issue carries no estimate marker; no points label applied."
     return 0

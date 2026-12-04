@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/stages/promote-change/fold-target-install.sh. Profile digest: 72a3d0a0eac9. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/stages/promote-change/fold-target-install.sh. Profile digest: efe3d71b5163. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # Fold the target stage's loop install into a snapshot promotion head, so the promotion pull
 # request does not conflict on files the loop installs (feature 007 FR-129).
@@ -48,7 +48,7 @@ is_installed() {
   for ref in HEAD "$target"; do
     # sed reads to the end: `head` closes the pipe early, and under pipefail a large file's
     # `git show` then fails with SIGPIPE and the check says no (incident I-28).
-    if git show "${ref}:$1" 2>/dev/null | sed -n '1,3p' | grep -q "Managed by "; then return 0; fi
+    if git show "${ref}:$1" 2>/dev/null | sed -n '1,3p' | grep -c "Managed by " >/dev/null; then return 0; fi
   done
   return 1
 }

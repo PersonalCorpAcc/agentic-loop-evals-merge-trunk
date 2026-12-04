@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/implement/verify-on-stop/verify-on-stop.sh. Profile digest: 72a3d0a0eac9. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/implement/verify-on-stop/verify-on-stop.sh. Profile digest: efe3d71b5163. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # The agent session's stop hook (feature 007 X10, FR-026): the session cannot finish while the
 # repository's verify command fails.
@@ -31,7 +31,7 @@ fi
 # The labelled form only when every segment carries a label: a single project's chain may
 # contain a pipe of its own.
 chains=()
-if printf '%s' "$verify" | awk -F ' [|] ' '{ for (i = 1; i <= NF; i++) if ($i !~ /^[A-Za-z0-9_.-]+: /) exit 1 }' && [[ "$verify" == *" | "* ]]; then
+if awk -F ' [|] ' '{ for (i = 1; i <= NF; i++) if ($i !~ /^[A-Za-z0-9_.-]+: /) exit 1 }' <<<"$verify" && [[ "$verify" == *" | "* ]]; then
   while IFS= read -r segment; do chains+=("${segment#*: }"); done < <(printf '%s\n' "$verify" | awk -F ' [|] ' '{ for (i = 1; i <= NF; i++) print $i }')
 else
   chains=("$verify")

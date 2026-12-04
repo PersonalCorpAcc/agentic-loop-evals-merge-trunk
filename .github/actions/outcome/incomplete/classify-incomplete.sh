@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/outcome/incomplete/classify-incomplete.sh. Profile digest: 72a3d0a0eac9. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/outcome/incomplete/classify-incomplete.sh. Profile digest: efe3d71b5163. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # Why a worker's run ended without an outcome, as far as the run can tell (FR-087, FR-113).
 # Shared by implement and refine, whose incomplete jobs decide what to do with the answer.
@@ -39,7 +39,7 @@ fi
 # without --allow-escape-sequences: every read failed with that, which read as "not archived
 # yet" and left no outcome at all (incident I-17). An older gh has no such flag.
 log_flags=()
-if gh api --help 2>&1 | grep -q -- '--allow-escape-sequences'; then log_flags=(--allow-escape-sequences); fi
+if gh api --help 2>&1 | grep -c -- '--allow-escape-sequences' >/dev/null; then log_flags=(--allow-escape-sequences); fi
 # The job finished seconds ago and its log is archived a little later, so an empty read is
 # asked again before it is taken as "nothing said".
 log="$(mktemp)"

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/outcome/incomplete/classify-activation.sh. Profile digest: 72a3d0a0eac9. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/outcome/incomplete/classify-activation.sh. Profile digest: efe3d71b5163. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # Why did this run's activation fail: the repository's setup, or GitHub for a moment?
 #
@@ -29,8 +29,8 @@ if [ "${artefact_only:-false}" = true ]; then
   echo "Activation failed only in an artefact step, which is GitHub's service, not this repository's setup."
 elif [ -n "${job_id:-}" ]; then
   log_flags=()
-  if gh api --help 2>&1 | grep -q -- '--allow-escape-sequences'; then log_flags=(--allow-escape-sequences); fi
-  if gh api "${log_flags[@]}" "repos/$REPO/actions/jobs/${job_id}/logs" 2>/dev/null | tail -n "${TAIL_LINES:-80}" | grep -qE "$TRANSIENT"; then
+  if gh api --help 2>&1 | grep -c -- '--allow-escape-sequences' >/dev/null; then log_flags=(--allow-escape-sequences); fi
+  if gh api "${log_flags[@]}" "repos/$REPO/actions/jobs/${job_id}/logs" 2>/dev/null | tail -n "${TAIL_LINES:-80}" | grep -cE "$TRANSIENT" >/dev/null; then
     kind=outage
     echo "Activation's last lines carry a transient answer from GitHub, not a setup fault."
   fi

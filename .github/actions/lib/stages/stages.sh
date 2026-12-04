@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/lib/stages/stages.sh. Profile digest: 72a3d0a0eac9. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/lib/stages/stages.sh. Profile digest: efe3d71b5163. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # What promotion and synchronisation both ask of a stage, written once (deep review X-07). Sourced,
 # never run. promote-change.sh and sync-stages.sh each carried their own copy.
@@ -11,7 +11,7 @@
 # message would call two different fixes with the same subject the same commit (FR-032).
 patch_ids_of() {
   local ref="$1" limit="$2" sha
-  git log --format=%H "$ref" 2>/dev/null | head -n "$limit" | while read -r sha; do
+  git log -n "$limit" --format=%H "$ref" 2>/dev/null | while read -r sha; do
     git show "$sha" 2>/dev/null | git patch-id --stable 2>/dev/null | cut -d' ' -f1
   done
 }

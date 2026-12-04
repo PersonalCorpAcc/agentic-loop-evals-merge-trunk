@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/lib/guard-branch-write/guard-branch-write.sh. Profile digest: 72a3d0a0eac9. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/lib/guard-branch-write/guard-branch-write.sh. Profile digest: efe3d71b5163. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # May this job write this branch? (FR-063)
 #
@@ -67,13 +67,13 @@ while IFS= read -r denied; do
   fi
 done < <(printf '%s\n' "${DENIED_BRANCHES:-}" | tr ',' '\n' | sed 's/^[[:space:]]*//; s/[[:space:]]*$//')
 
-if [ -n "${RELEASE_PATTERN:-}" ] && printf '%s' "$BRANCH" | grep -qE "${RELEASE_PATTERN}"; then
+if [ -n "${RELEASE_PATTERN:-}" ] && printf '%s' "$BRANCH" | grep -cE "${RELEASE_PATTERN}" >/dev/null; then
   fail "it matches the release branch pattern '${RELEASE_PATTERN}'"
 fi
 
 # The last rule is the one that makes the others a belt rather than the whole answer: a
 # branch this loop did not name is a branch this loop does not write, whatever it is called.
-if [ -n "${BRANCH_PATTERN:-}" ] && ! printf '%s' "$BRANCH" | grep -qE "${BRANCH_PATTERN}"; then
+if [ -n "${BRANCH_PATTERN:-}" ] && ! printf '%s' "$BRANCH" | grep -cE "${BRANCH_PATTERN}" >/dev/null; then
   fail "it does not match the branch template this loop writes ('${BRANCH_PATTERN}')"
 fi
 

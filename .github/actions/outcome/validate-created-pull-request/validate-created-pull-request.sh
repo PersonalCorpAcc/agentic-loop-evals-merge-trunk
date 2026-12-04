@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/outcome/validate-created-pull-request/validate-created-pull-request.sh. Profile digest: 72a3d0a0eac9. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/outcome/validate-created-pull-request/validate-created-pull-request.sh. Profile digest: efe3d71b5163. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # The pull request the framework says it made, checked against what it should be (FR-061).
 #
@@ -42,7 +42,7 @@ fi
 
 # 2. A branch this loop did not name is a branch nothing downstream can recognise, and
 #    `preserve-branch-name` is what stops the framework salting it.
-if [ -n "${BRANCH_PATTERN:-}" ] && ! printf '%s' "$head_branch" | grep -qE "${BRANCH_PATTERN}"; then
+if [ -n "${BRANCH_PATTERN:-}" ] && ! printf '%s' "$head_branch" | grep -cE "${BRANCH_PATTERN}" >/dev/null; then
   problems+=("its head branch '${head_branch}' does not match the template this loop names branches with ('${BRANCH_PATTERN}')")
 fi
 

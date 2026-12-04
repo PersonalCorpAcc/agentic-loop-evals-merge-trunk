@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/gate/check-test-integrity/check-test-integrity.sh. Profile digest: 72a3d0a0eac9. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/gate/check-test-integrity/check-test-integrity.sh. Profile digest: efe3d71b5163. Update with `software-factory update --force`; consumer edits may be overwritten.
 # Report, one line each, the ways a change weakens the repository's tests: a test file deleted,
 # a test file renamed out of the test pattern, or a skip marker added to a test file.
 #
@@ -30,7 +30,7 @@ if ! [ -s "$compare_file" ] ||
   exit 0
 fi
 
-is_test() { printf '%s\n' "$1" | grep -qE -- "$test_files"; }
+is_test() { printf '%s\n' "$1" | grep -cE -- "$test_files" >/dev/null; }
 
 while IFS= read -r file; do
   [ -n "$file" ] || continue

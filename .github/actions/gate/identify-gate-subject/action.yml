@@ -1,4 +1,4 @@
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/gate/identify-gate-subject/action.yml. Profile digest: 72a3d0a0eac9. Update with software-factory update --force; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/gate/identify-gate-subject/action.yml. Profile digest: efe3d71b5163. Update with software-factory update --force; consumer edits may be overwritten.
 name: Identify gate subject
 description: Confirm the pull request is one we authored, resolve the issue it closes, and check that issue carries the required label.
 inputs:
@@ -227,7 +227,9 @@ runs:
         promotion=false
         # shellcheck source=../../lib/markers/markers.sh
         . "${GITHUB_ACTION_PATH}/../../lib/markers/markers.sh"
-        if marker_values promotion-pr <<<"$body" | grep -q .; then promotion=true; fi
+        # shellcheck source=../../lib/grep-q/grep-q.sh
+        . "${GITHUB_ACTION_PATH}/../../lib/grep-q/grep-q.sh"
+        if marker_values promotion-pr <<<"$body" | grep_q .; then promotion=true; fi
         echo "promotion=$promotion" >> "$GITHUB_OUTPUT"
 
         # The classifier resolved this once already and passed it down. When it did not --
@@ -241,7 +243,7 @@ runs:
           issues="$LINKED_ISSUE"
           [ -n "$issues" ] || issues="$(pr_issue "$PR_NUMBER")"
         fi
-        issue="$(printf '%s' "$issues" | head -n1)"
+        issue="$(printf '%s' "$issues" | awk 'NR <= 1')"
 
         [ -n "$issue" ] || none "PR #$PR_NUMBER belongs to no issue, so there is nothing to assess it against. A pull request this loop opens without one -- a stage synchronisation, say -- is a person's to merge."
 

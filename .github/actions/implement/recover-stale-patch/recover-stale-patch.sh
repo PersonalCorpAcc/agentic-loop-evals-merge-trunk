@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/implement/recover-stale-patch/recover-stale-patch.sh. Profile digest: 72a3d0a0eac9. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/implement/recover-stale-patch/recover-stale-patch.sh. Profile digest: efe3d71b5163. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # Publishes implement's change, with the App, from its conclude job (007 T215, FR-130). Implement is
 # staged, as apply-review and the merge gate are: gh-aw only previews the agent's
@@ -50,8 +50,8 @@ if [ -z "$item" ]; then
   finish none
 fi
 
-bundle="$(find "${PATCH_DIR:-agent-artifact}" -type f -name 'aw-*.bundle' 2>/dev/null | sort | head -n 1)"
-patch="$(find "${PATCH_DIR:-agent-artifact}" -type f -name 'aw-*.patch' -size +0 2>/dev/null | sort | head -n 1)"
+bundle="$(find "${PATCH_DIR:-agent-artifact}" -type f -name 'aw-*.bundle' 2>/dev/null | sort | awk 'NR <= 1')"
+patch="$(find "${PATCH_DIR:-agent-artifact}" -type f -name 'aw-*.patch' -size +0 2>/dev/null | sort | awk 'NR <= 1')"
 [ -n "$bundle" ] || [ -n "$patch" ] ||
   refuse "#${ISSUE_NUMBER}: the agent asked for a pull request and its run's artefact holds no change (no aw-*.bundle, no aw-*.patch). Nothing was published."
 

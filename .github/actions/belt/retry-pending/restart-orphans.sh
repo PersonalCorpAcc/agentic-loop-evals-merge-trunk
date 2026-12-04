@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/belt/retry-pending/restart-orphans.sh. Profile digest: 72a3d0a0eac9. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/belt/retry-pending/restart-orphans.sh. Profile digest: efe3d71b5163. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # Start implement or refine work that nothing else will ever start (FR-132; FR-140 for refine).
 # The belt runs this after retry-pending, on every pass, once per route: ROUTE is
@@ -47,6 +47,8 @@ marker="<!-- agent-orphan-restart: ${route} -->"
 Route="$(tr '[:lower:]' '[:upper:]' <<<"${route:0:1}")${route:1}"
 
 # labeller_trusted, loop_change_heads and has_change_for are the shared rules (FR-159).
+# shellcheck source=SCRIPTDIR/../../lib/grep-q/grep-q.sh
+source "$(dirname "${BASH_SOURCE[0]}")/../../lib/grep-q/grep-q.sh"
 # shellcheck source=SCRIPTDIR/../../lib/loop-rules/loop-rules.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../../lib/loop-rules/loop-rules.sh"
 # shellcheck source=SCRIPTDIR/../../lib/markers/markers.sh
@@ -111,12 +113,12 @@ while IFS=$'\t' read -r issue updated; do
   bodies="$(gh api "repos/$REPO/issues/$issue/comments?per_page=100" --paginate --jq '.[] | .body | @json' 2>/dev/null || true)"
   newest="$(tail -n 1 <<<"$bodies")"
   # Bodies are JSON strings, one per line, so each is decoded before its markers are read.
-  if jq -r '.' <<<"$newest" 2>/dev/null | marker_values agent-retry-pending | grep -q .; then continue; fi
+  if jq -r '.' <<<"$newest" 2>/dev/null | marker_values agent-retry-pending | grep_q .; then continue; fi
 
   labeller_trusted "$issue" "$label" || continue
 
   # Restarts in a row: markers since the last comment that is not one.
-  restarts="$(tac <<<"$bodies" | awk -v m="agent-orphan-restart: ${route}" 'index($0, m) { n++; next } NF { exit } END { print n + 0 }')"
+  restarts="$(tac <<<"$bodies" | awk -v m="agent-orphan-restart: ${route}" 'index($0, m) { if (!stop) n++; next } NF { stop = 1 } END { print n + 0 }')"
   if [ "${restarts:-0}" -ge "$RETRY_ATTEMPTS" ]; then
     echo "#$issue: restarted ${restarts} times with nothing to show; handing it to a person."
     gh issue edit "$issue" --repo "$REPO" --add-label "$REVIEW_LABEL" >/dev/null 2>&1 ||

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/verification/probe-model-credit/probe-model-credit.sh. Profile digest: 72a3d0a0eac9. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/verification/probe-model-credit/probe-model-credit.sh. Profile digest: efe3d71b5163. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # Will the account behind the model credential pay for a run? Spends one token to ask
 # (FR-087): a key with no credit answers every read-only endpoint happily and refuses only at
@@ -40,7 +40,7 @@ esac
 
 # The status is not the answer: a refusal is a 400 like several other things, and the
 # provider's own words are what the implement worker stops on too.
-if printf '%s' "$answer" | grep -qiE "${REFUSAL_SIGNATURE}"; then
+if printf '%s' "$answer" | grep -ciE "${REFUSAL_SIGNATURE}" >/dev/null; then
   echo "::error::The account behind this repository's model credential will not pay: the provider answered with its refusal. Nothing else here is wrong, and no agent can run until it is topped up."
   exit 1
 fi

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/gate/merge-gate/arm-auto-merge.sh. Profile digest: 72a3d0a0eac9. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/gate/merge-gate/arm-auto-merge.sh. Profile digest: efe3d71b5163. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # A rule is holding the pull request, and a rule can still be satisfied (FR-080): mark it
 # ready, so the forge merges it when the required review or check arrives.
@@ -38,7 +38,7 @@ else
   echo "armed=false" >> "$GITHUB_OUTPUT"
   {
     echo 'arm_error<<GHAWEOF'
-    printf '%s\n' "$armed" | head -n 3
+    printf '%s\n' "$armed" | awk 'NR <= 3'
     echo GHAWEOF
   } >> "$GITHUB_OUTPUT"
   echo "::warning::PR #${PR}: auto-merge could not be armed. ${armed}"

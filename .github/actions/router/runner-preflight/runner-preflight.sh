@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/router/runner-preflight/runner-preflight.sh. Profile digest: 72a3d0a0eac9. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/router/runner-preflight/runner-preflight.sh. Profile digest: efe3d71b5163. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # Is there an online runner for every self-hosted tier the profile names? (FR-070, FR-058)
 #
@@ -36,7 +36,7 @@ for tier in "agent=${TIER_AGENT:-}" "slim=${TIER_SLIM:-}" "ci=${TIER_CI:-}"; do
   [ -n "$labels" ] || continue
   self_hosted=false
   for label in ${labels//,/ }; do
-    printf '%s' "$label" | grep -Eq "$hosted" || self_hosted=true
+    printf '%s' "$label" | grep -Ec "$hosted" >/dev/null || self_hosted=true
   done
   [ "$self_hosted" = true ] || continue
   if [ -z "$source" ]; then

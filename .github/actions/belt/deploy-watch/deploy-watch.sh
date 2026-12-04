@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/belt/deploy-watch/deploy-watch.sh. Profile digest: 72a3d0a0eac9. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/belt/deploy-watch/deploy-watch.sh. Profile digest: efe3d71b5163. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # The deploy watch (feature 008): is each environment's latest deployment healthy?
 #
@@ -47,7 +47,7 @@ open_issue() {
   gh api "repos/$REPO/issues?state=open&per_page=100" --paginate \
     --jq "${MARKERS_JQ} .[] | select(.pull_request == null)
       | select((.user.login // \"\") == \"${loop_app}\" or (.user.login // \"\") == \"github-actions[bot]\")
-      | select((.body // \"\") | marker_has(\"deploy-break\"; \"$1\")) | .number" | head -n 1
+      | select((.body // \"\") | marker_has(\"deploy-break\"; \"$1\")) | .number" | awk 'NR <= 1'
 }
 
 IFS=',' read -r -a environments <<<"${DEPLOY_ENVIRONMENTS:-}"

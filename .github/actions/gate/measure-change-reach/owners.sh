@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/gate/measure-change-reach/owners.sh. Profile digest: 72a3d0a0eac9. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/gate/measure-change-reach/owners.sh. Profile digest: efe3d71b5163. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # Who owns the changed paths, by the repository's CODEOWNERS (feature 009 FR-004). Reads paths on
 # stdin, one per line; prints the owners of all of them once each, space separated.
@@ -54,7 +54,7 @@ while IFS= read -r path; do
   [ -n "$path" ] || continue
   decided=""
   for index in "${!patterns[@]}"; do
-    if printf '%s\n' "$path" | grep -qE -- "${patterns[$index]}"; then decided="${owner_lists[$index]}"; fi
+    if printf '%s\n' "$path" | grep -cE -- "${patterns[$index]}" >/dev/null; then decided="${owner_lists[$index]}"; fi
   done
   owners="$owners $decided"
 done

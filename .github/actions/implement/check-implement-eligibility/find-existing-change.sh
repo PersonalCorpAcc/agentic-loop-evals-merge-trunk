@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/implement/check-implement-eligibility/find-existing-change.sh. Profile digest: 72a3d0a0eac9. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/implement/check-implement-eligibility/find-existing-change.sh. Profile digest: efe3d71b5163. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # Does this issue already have a change from this loop that a new implement would duplicate?
 # Writes `open=true|false` to GITHUB_OUTPUT.
@@ -22,7 +22,7 @@ if [ "$state" = "OPEN" ]; then
   echo "open=true" >> "$GITHUB_OUTPUT"
   echo "::notice::#${ISSUE_NUMBER} already has open pull request #${LINKED_PR} from this loop. This run stops rather than opening a second one."
 elif [ "$state" = "MERGED" ] && ! gh issue view "$ISSUE_NUMBER" --repo "$REPO" --json labels --jq '.labels[].name' \
-    | grep -qxE "${HOLD_LABEL}|${ROLLBACK_LABEL}"; then
+    | grep -cxE "${HOLD_LABEL}|${ROLLBACK_LABEL}" >/dev/null; then
   # Merged and travelling: a re-implement is wanted only once the change is held or rolled back.
   echo "open=true" >> "$GITHUB_OUTPUT"
   echo "::notice::#${ISSUE_NUMBER} already has merged pull request #${LINKED_PR}, and the issue is neither held nor rolled back. This run stops rather than implementing it again."

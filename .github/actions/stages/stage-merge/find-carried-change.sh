@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/stages/stage-merge/find-carried-change.sh. Profile digest: 72a3d0a0eac9. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/stages/stage-merge/find-carried-change.sh. Profile digest: efe3d71b5163. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # The change a pull request that closed on a stage carries (the router's stage-merge job,
 # FR-030, FR-031, FR-051).
@@ -61,7 +61,7 @@ fi
 } >> "$GITHUB_OUTPUT"
 
 issue="${LINKED:-}"
-[ -n "$issue" ] || issue="$(printf '%s' "$issues" | head -n1)"
+[ -n "$issue" ] || issue="$(printf '%s' "$issues" | awk 'NR <= 1')"
 echo "issue=${issue}" >> "$GITHUB_OUTPUT"
 echo "issue_count=$(printf '%s\n' "$issues" | grep -c '[0-9]' || true)" >> "$GITHUB_OUTPUT"
 
@@ -69,7 +69,7 @@ echo "issue_count=$(printf '%s\n' "$issues" | grep -c '[0-9]' || true)" >> "$GIT
 # unmerged close apart: a promotion that was rejected is a hold on the change, and a first-stage
 # pull request that was closed is just a release.
 promotion="$(gh pr view "$PR" --repo "$REPO" --json body --jq '.body // ""' |
-  grep -oE '<!-- promotion-pr: [^:]+: [0-9]+ -->' | head -n1 || true)"
+  grep -oE '<!-- promotion-pr: [^:]+: [0-9]+ -->' | awk 'NR <= 1' || true)"
 echo "promotion=${promotion:+true}" >> "$GITHUB_OUTPUT"
 
 # `merged-{stage}` with the stage filled in. Built here because the expression language has no

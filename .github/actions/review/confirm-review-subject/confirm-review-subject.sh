@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/review/confirm-review-subject/confirm-review-subject.sh. Profile digest: 72a3d0a0eac9. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/review/confirm-review-subject/confirm-review-subject.sh. Profile digest: efe3d71b5163. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # Is this a pull request apply-review may work on, with feedback still to apply?
 #
@@ -37,7 +37,7 @@ elif [ -n "${RESOLVED_ISSUE:-}" ]; then
 else
   issue=$(printf '%s' "$pr" | jq -r '.body // ""' \
             | grep -oiE '(close[sd]?|fixe?[sd]?|resolve[sd]?) +#[0-9]+' \
-            | grep -oE '[0-9]+' | head -n 1 || true)
+            | grep -oE '[0-9]+' | awk 'NR <= 1' || true)
 fi
 
 # Unresolved review threads, from the API rather than from the model's reading of it. The

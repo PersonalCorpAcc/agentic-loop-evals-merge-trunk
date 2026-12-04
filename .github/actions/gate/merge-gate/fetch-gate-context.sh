@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/gate/merge-gate/fetch-gate-context.sh. Profile digest: 72a3d0a0eac9. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/gate/merge-gate/fetch-gate-context.sh. Profile digest: efe3d71b5163. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # Everything the gate's agent reads about the pull request, written before it starts: the
 # diff, the pull request, what the head is missing from its base (FR-068), and the failing
@@ -15,7 +15,7 @@ mkdir -p "$dir"
 # that adds one (incident I-08) crashed this step. The file
 # is read as text, not shown on a terminal: pass the flag wherever this gh offers it.
 diff_flags=()
-if gh pr diff --help 2>&1 | grep -q -- '--allow-escape-sequences'; then diff_flags=(--allow-escape-sequences); fi
+if gh pr diff --help 2>&1 | grep -c -- '--allow-escape-sequences' >/dev/null; then diff_flags=(--allow-escape-sequences); fi
 gh pr diff "$PR" --repo "$REPO" "${diff_flags[@]}" > "$dir/diff.patch"
 gh pr view "$PR" --repo "$REPO" --json title,body,files,additions,deletions \
   > "$dir/pr.json"
@@ -33,7 +33,7 @@ behind=$(git rev-list --count "HEAD..origin/$base" 2>/dev/null || echo "unknown"
   echo "commits on the base that this branch does not have: $behind"
   if [ "$behind" != "unknown" ] && [ "$behind" != "0" ]; then
     echo "files those commits touch:"
-    git diff --name-only "HEAD...origin/$base" 2>/dev/null | head -50
+    git diff --name-only "HEAD...origin/$base" 2>/dev/null | awk 'NR <= 50'
   fi
 } > "$dir/base-state.txt"
 if [ "$CONCLUSION" = "failure" ] && [ -n "$RUN_ID" ]; then

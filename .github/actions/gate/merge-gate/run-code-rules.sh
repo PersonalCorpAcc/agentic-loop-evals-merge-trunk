@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/gate/merge-gate/run-code-rules.sh. Profile digest: 72a3d0a0eac9. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/gate/merge-gate/run-code-rules.sh. Profile digest: efe3d71b5163. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # The repository's own code rules, run on the pull request's head against its base before the
 # agent starts (feature 009 FR-006): the profile's `gate.codeRules.command`, for example the agent
@@ -32,7 +32,7 @@ case "$status" in
   0) result=pass; findings="" ;;
   1)
     result=fail
-    findings="the repository's code rules failed on this change: $(grep -v '^[[:space:]]*$' "$log" | head -n 5 | tr '\n' ' ' | sed 's/ *$//')"
+    findings="the repository's code rules failed on this change: $(grep -v '^[[:space:]]*$' "$log" | awk 'NR <= 5' | tr '\n' ' ' | sed 's/ *$//')"
     ;;
   *)
     result=error

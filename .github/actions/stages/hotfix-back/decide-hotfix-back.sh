@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/stages/hotfix-back/decide-hotfix-back.sh. Profile digest: 72a3d0a0eac9. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/stages/hotfix-back/decide-hotfix-back.sh. Profile digest: efe3d71b5163. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # Is this merge a hotfix on a release branch that must be carried back to the trunk? (FR-055)
 #
@@ -24,7 +24,7 @@ if [ -z "${RELEASE_PATTERN:-}" ]; then
   echo "This repository cuts no release branches; nothing to carry back."
   exit 0
 fi
-if ! printf '%s' "$BASE_REF" | grep -qE "${RELEASE_PATTERN}"; then
+if ! printf '%s' "$BASE_REF" | grep -cE "${RELEASE_PATTERN}" >/dev/null; then
   echo "${BASE_REF} is not a release branch; the trunk is where this change already is."
   exit 0
 fi

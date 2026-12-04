@@ -14,7 +14,7 @@ llm:
   provider: anthropic-compat
   baseUrl: https://api.anthropic.com/v1
   model: claude-sonnet-5
-  secret: OPENCODE_API_KEY
+  secret: ANTHROPIC_API_KEY
 bot:
   appLogin: personalcorpacc-agentic-loop[bot]
   gitIdentity: personalcorpacc-agentic-loop[bot]

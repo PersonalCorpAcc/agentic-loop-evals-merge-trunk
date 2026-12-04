@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/stages/hotfix-back/carry-hotfix-back.sh. Profile digest: 72a3d0a0eac9. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/stages/hotfix-back/carry-hotfix-back.sh. Profile digest: efe3d71b5163. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # Cherry-pick a hotfix that merged into a release branch onto the trunk and open the
 # carry-back pull request (FR-055). Run from a full-history checkout whose `origin` the App
@@ -32,7 +32,7 @@ branch="hotfix-back/${ISSUE}-${GITHUB_RUN_ID}"
 git switch --quiet --detach "origin/${TRUNK}"
 git switch --quiet -c "$branch"
 if ! git cherry-pick -m 1 "$merged" >/dev/null 2>&1 && ! git cherry-pick "$merged" >/dev/null 2>&1; then
-  files="$(git diff --name-only --diff-filter=U 2>/dev/null | head -n 20 | tr '\n' ' ')"
+  files="$(git diff --name-only --diff-filter=U 2>/dev/null | awk 'NR <= 20' | tr '\n' ' ')"
   git cherry-pick --abort >/dev/null 2>&1 || true
   echo "::warning::The hotfix on ${BASE_REF} does not apply cleanly onto ${TRUNK} (${files:-files not recorded}); nothing was pushed and it needs a person."
   exit 0

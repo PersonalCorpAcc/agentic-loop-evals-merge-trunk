@@ -1,5 +1,5 @@
 ---
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/workflows/shared/runner-setup.md. Profile digest: 72a3d0a0eac9. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/workflows/shared/runner-setup.md. Profile digest: efe3d71b5163. Update with `software-factory update --force`; consumer edits may be overwritten.
 description: |
   The runner setup every worker needs, whatever its engine: the sandbox's Compose plugin, the
   runner preflight, ripgrep, and the optional memory and code-graph tools. Engine-specific
@@ -55,7 +55,7 @@ pre-agent-steps:
       set -euo pipefail
 
       if command -v rg > /dev/null 2>&1; then
-        echo "ripgrep already installed: $(rg --version | head -1)"
+        echo "ripgrep already installed: $(rg --version | awk 'NR <= 1')"
         exit 0
       fi
 
